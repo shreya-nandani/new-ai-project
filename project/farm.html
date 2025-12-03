@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UpajMarket | Empowering Indian Farmers</title>
+    
+    <!-- Tailwind CSS for Styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Phosphor Icons for lightweight, clean icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- Google Fonts: Inter for readability -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #10B981; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #059669; }
+
+        /* Smooth Fade In Animation */
+        .fade-in { animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+    </style>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        kisan: {
+                            green: '#10B981', // Emerald 500
+                            dark: '#064E3B',  // Emerald 900
+                            earth: '#D97706', // Amber 600
+                            light: '#ECFDF5', // Emerald 50
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased">
+
+    <!-- Live Mandi Ticker (Top Bar) -->
+    <div class="bg-Upaj-dark text-white text-xs py-2 overflow-hidden whitespace-nowrap relative">
+        <div class="inline-block animate-marquee px-4">
+            <span class="mx-4">🌾 Wheat (Punjab): ₹2,125/qt</span>
+            <span class="mx-4 text-kisan-green">▲</span>
+            <span class="mx-4">🧅 Onion (Nashik): ₹1,800/qt</span>
+            <span class="mx-4 text-red-400">▼</span>
+            <span class="mx-4">🍚 Basmati (Haryana): ₹4,500/qt</span>
+            <span class="mx-4 text-kisan-green">▲</span>
+            <span class="mx-4">🥔 Potato (UP): ₹900/qt</span>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="glass-nav sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center cursor-pointer" onclick="renderView('home')">
+                    <i class="ph-fill ph-plant text-3xl text-kisan-green mr-2"></i>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-900 tracking-tight">Upaj<span class="text-kisan-green">Market</span></h1>
+                        <p class="text-[10px] text-gray-500 uppercase tracking-widest">Direct Farm to Fork</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <button onclick="renderView('home')" class="hover:text-kisan-green font-medium transition">Home</button>
+                    <button onclick="renderView('market')" class="hover:text-kisan-green font-medium transition">Buy Crops</button>
+                    <button onclick="renderView('sell')" class="hover:text-kisan-green font-medium transition">Sell Crops</button>
+                    <button class="flex items-center space-x-1 text-gray-500 hover:text-kisan-dark">
+                        <i class="ph ph-translate"></i>
+                        <span>EN/HI</span>
+                    </button>
+                    <button onclick="renderView('sell')" class="bg-kisan-green hover:bg-emerald-700 text-white px-5 py-2 rounded-full font-semibold transition shadow-lg shadow-emerald-200">
+                        Join as Farmer
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-kisan-green focus:outline-none">
+                        <i class="ph ph-list text-3xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+            <div class="px-4 pt-2 pb-4 space-y-1">
+                <button onclick="renderView('home')" class="block w-full text-left py-2 font-medium">Home</button>
+                <button onclick="renderView('market')" class="block w-full text-left py-2 font-medium">Buy Crops</button>
+                <button onclick="renderView('sell')" class="block w-full text-left py-2 font-medium">Sell Crops</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dynamic Content Area -->
+    <main id="app-content" class="min-h-screen">
+        <!-- Content injected via JS -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-12 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center mb-4">
+                        <i class="ph-fill ph-plant text-2xl text-kisan-green mr-2"></i>
+                        <span class="text-xl font-bold">UpajMarket</span>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed max-w-sm">
+                        Empowering Indian farmers by removing middlemen. We provide a transparent, technology-driven marketplace where hard work meets fair price.
+                    </p>
+                </div>
+                <div>
+                    <h3 class="text-kisan-green font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white">Mandi Rates</a></li>
+                        <li><a href="#" class="hover:text-white">Weather Forecast</a></li>
+                        <li><a href="#" class="hover:text-white">Government Schemes</a></li>
+                        <li><a href="#" class="hover:text-white">Farmer Support</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-kisan-green font-semibold mb-4">Contact</h3>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li class="flex items-center"><i class="ph ph-phone mr-2"></i> +91 1800-KISAN-HELP</li>
+                        <li class="flex items-center"><i class="ph ph-envelope mr-2"></i> support@kisanmarket.in</li>
+                        <li class="flex items-center"><i class="ph ph-map-pin mr-2"></i> New Delhi, India</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-sm text-gray-500">
+                &copy; 2025 KisanMarket India. Built for Farmers.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- State Management ---
+        // Dummy data to simulate a database of crops
+        let products = [
+            {
+                id: 1,
+                name: "Organic Basmati Rice",
+                variety: "Pusa 1121",
+                farmer: "Rajesh Kumar",
+                location: "Karnal, Haryana",
+                price: 4500,
+                unit: "Quintal",
+                image: "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&q=80&w=800",
+                type: "Grains",
+                verified: true
+            },
+            {
+                id: 2,
+                name: "Fresh Red Onions",
+                variety: "Nashik Red",
+                farmer: "Amit Patil",
+                location: "Nashik, Maharashtra",
+                price: 1800,
+                unit: "Quintal",
+                image: "https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?auto=format&fit=crop&q=80&w=800",
+                type: "Vegetables",
+                verified: true
+            },
+            {
+                id: 3,
+                name: "Alphonso Mangoes",
+                variety: "Ratnagiri Hapus",
+                farmer: "Suresh Chavan",
+                location: "Ratnagiri, Maharashtra",
+                price: 1200,
+                unit: "Dozen",
+                image: "https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&q=80&w=800",
+                type: "Fruits",
+                verified: false
+            },
+            {
+                id: 4,
+                name: "Yellow Split Lentils (Toor Dal)",
+                variety: "Desi",
+                farmer: "Vikram Singh",
+                location: "Indore, MP",
+                price: 9500,
+                unit: "Quintal",
+                image: "https://images.unsplash.com/photo-1515543904379-3d757afe7264?auto=format&fit=crop&q=80&w=800",
+                type: "Pulses",
+                verified: true
+            }
+        ];
+
+        // --- View Rendering ---
+        const appContent = document.getElementById('app-content');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+
+        // Toggle Mobile Menu
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Router Function
+        function renderView(view) {
+            mobileMenu.classList.add('hidden'); // Close menu on navigate
+            window.scrollTo(0,0);
+
+            if (view === 'home') {
+                renderHome();
+            } else if (view === 'market') {
+                renderMarket();
+            } else if (view === 'sell') {
+                renderSellForm();
+            }
+        }
+
+        // 1. HOME VIEW
+        function renderHome() {
+            appContent.innerHTML = `
+                <!-- Hero Section -->
+                <div class="relative bg-kisan-dark overflow-hidden">
+                    <div class="absolute inset-0">
+                        <img src="https://images.unsplash.com/photo-1625246333195-09d9b630dc0a?auto=format&fit=crop&q=80&w=1920" class="w-full h-full object-cover opacity-30" alt="Indian Farm">
+                    </div>
+                    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-32 flex flex-col items-center text-center fade-in">
+                        <span class="text-kisan-green font-bold tracking-wider uppercase text-sm bg-white/10 px-3 py-1 rounded-full backdrop-blur-sm border border-white/20 mb-6">🇮🇳 #1 Marketplace for Indian Farmers</span>
+                        <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-6 leading-tight">
+                            Your Hard Work,<br>
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-kisan-green to-emerald-300">Your Right Price.</span>
+                        </h1>
+                        <p class="text-lg md:text-xl text-gray-200 mb-10 max-w-2xl">
+                            Connect directly with buyers, bypass middlemen, and get instant payments. The digital Mandi for the modern Kisan.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+                            <button onclick="renderView('market')" class="bg-kisan-green hover:bg-emerald-600 text-white px-8 py-4 rounded-xl font-bold text-lg shadow-lg hover:shadow-emerald-500/30 transition transform hover:-translate-y-1">
+                                Buy Fresh Crops
+                            </button>
+                            <button onclick="renderView('sell')" class="bg-white hover:bg-gray-50 text-gray-900 px-8 py-4 rounded-xl font-bold text-lg shadow-lg transition transform hover:-translate-y-1 flex items-center justify-center">
+                                <i class="ph-bold ph-plus-circle mr-2 text-kisan-green"></i> Sell Your Crop
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Features Grid -->
+                <section class="py-20 bg-white">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="text-center mb-16">
+                            <h2 class="text-3xl font-bold text-gray-900">Why choose KisanMarket?</h2>
+                            <p class="mt-4 text-gray-500">Built with the needs of the Indian farmer in mind.</p>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                            <div class="p-8 rounded-2xl bg-kisan-light border border-emerald-100 hover:shadow-xl transition duration-300">
+                                <div class="w-14 h-14 bg-kisan-green/10 rounded-full flex items-center justify-center mb-6">
+                                    <i class="ph-fill ph-handshake text-3xl text-kisan-green"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-gray-900 mb-3">No Middlemen</h3>
+                                <p class="text-gray-600">Sell directly to wholesalers, retailers, and consumers. Keep 100% of your profit margin.</p>
+                            </div>
+                            <div class="p-8 rounded-2xl bg-orange-50 border border-orange-100 hover:shadow-xl transition duration-300">
+                                <div class="w-14 h-14 bg-orange-100 rounded-full flex items-center justify-center mb-6">
+                                    <i class="ph-fill ph-currency-inr text-3xl text-orange-600"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-gray-900 mb-3">Instant Payment</h3>
+                                <p class="text-gray-600">Secure digital payments via UPI or direct bank transfer immediately upon deal closure.</p>
+                            </div>
+                            <div class="p-8 rounded-2xl bg-blue-50 border border-blue-100 hover:shadow-xl transition duration-300">
+                                <div class="w-14 h-14 bg-blue-100 rounded-full flex items-center justify-center mb-6">
+                                    <i class="ph-fill ph-translate text-3xl text-blue-600"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-gray-900 mb-3">Vernacular Support</h3>
+                                <p class="text-gray-600">App available in Hindi, Punjabi, Tamil, and 8 other regional languages for ease of use.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- CTA Section -->
+                <section class="py-16 bg-kisan-green relative overflow-hidden">
+                   <div class="max-w-7xl mx-auto px-4 text-center relative z-10">
+                        <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">Ready to grow your business?</h2>
+                        <button onclick="renderView('sell')" class="bg-white text-kisan-green px-10 py-3 rounded-full font-bold shadow-lg hover:bg-gray-100 transition">Start Selling Today</button>
+                   </div>
+                   <!-- Decorative Pattern -->
+                   <i class="ph-fill ph-plant absolute -bottom-10 -left-10 text-9xl text-white opacity-10 rotate-45"></i>
+                   <i class="ph-fill ph-sun absolute top-0 right-0 text-9xl text-white opacity-10"></i>
+                </section>
+            `;
+        }
+
+        // 2. MARKET VIEW
+        function renderMarket() {
+            let html = `
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 fade-in">
+                    <div class="flex flex-col md:flex-row justify-between items-end md:items-center mb-10 border-b border-gray-200 pb-6">
+                        <div>
+                            <h2 class="text-3xl font-bold text-gray-900">Marketplace</h2>
+                            <p class="text-gray-500 mt-2">Find fresh produce directly from farms across India.</p>
+                        </div>
+                        <div class="mt-4 md:mt-0 flex gap-2">
+                             <select class="bg-white border border-gray-300 text-gray-700 py-2 px-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-kisan-green">
+                                <option>All Categories</option>
+                                <option>Grains</option>
+                                <option>Vegetables</option>
+                                <option>Fruits</option>
+                            </select>
+                            <button class="bg-gray-100 hover:bg-gray-200 p-2 rounded-lg text-gray-600">
+                                <i class="ph-bold ph-faders"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            `;
+
+            products.forEach(product => {
+                html += `
+                    <div class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition duration-300 border border-gray-100 overflow-hidden group">
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <div class="absolute top-3 left-3 bg-white/90 backdrop-blur px-2 py-1 rounded-md text-xs font-bold text-gray-700 shadow-sm">
+                                ${product.type}
+                            </div>
+                            ${product.verified ? '<div class="absolute top-3 right-3 bg-kisan-green text-white p-1 rounded-full shadow-sm" title="Verified Farmer"><i class="ph-bold ph-check"></i></div>' : ''}
+                        </div>
+                        <div class="p-5">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h3 class="text-lg font-bold text-gray-900 truncate">${product.name}</h3>
+                                    <p class="text-sm text-gray-500">${product.variety}</p>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-4 flex items-center justify-between">
+                                <div>
+                                    <p class="text-xs text-gray-400 uppercase tracking-wide">Price</p>
+                                    <p class="text-kisan-dark font-bold text-xl">₹${product.price}<span class="text-sm font-normal text-gray-500">/${product.unit}</span></p>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between">
+                                <div class="flex items-center text-sm text-gray-600">
+                                    <i class="ph-fill ph-user-circle text-gray-400 text-xl mr-2"></i>
+                                    <div class="flex flex-col">
+                                        <span class="font-medium text-xs">${product.farmer}</span>
+                                        <span class="text-[10px] text-gray-400 flex items-center"><i class="ph-fill ph-map-pin mr-1"></i> ${product.location}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <button class="w-full mt-4 bg-kisan-dark hover:bg-emerald-800 text-white py-2 rounded-lg font-medium transition flex items-center justify-center">
+                                <i class="ph-bold ph-phone mr-2"></i> Contact Farmer
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `</div></div>`;
+            appContent.innerHTML = html;
+        }
+
+        // 3. SELL FORM VIEW
+        function renderSellForm() {
+            appContent.innerHTML = `
+                <div class="max-w-3xl mx-auto px-4 py-12 fade-in">
+                    <div class="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden">
+                        <div class="bg-kisan-green p-6 text-white text-center">
+                            <h2 class="text-2xl font-bold">List Your Crop</h2>
+                            <p class="text-emerald-100 text-sm mt-1">Join thousands of farmers selling directly.</p>
+                        </div>
+                        
+                        <form id="sellForm" onsubmit="handleSellSubmit(event)" class="p-8 space-y-6">
+                            
+                            <!-- Crop Details -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Crop Name</label>
+                                <select id="cropName" required class="w-full border-gray-300 rounded-lg shadow-sm focus:border-kisan-green focus:ring focus:ring-kisan-green focus:ring-opacity-50 h-12 border px-3">
+                                    <option value="" disabled selected>Select Crop Type</option>
+                                    <option value="Wheat">Wheat (Gehu)</option>
+                                    <option value="Rice">Rice (Chawal)</option>
+                                    <option value="Cotton">Cotton (Kapas)</option>
+                                    <option value="Sugarcane">Sugarcane (Ganna)</option>
+                                    <option value="Tomato">Tomato</option>
+                                    <option value="Potato">Potato (Aloo)</option>
+                                </select>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Variety</label>
+                                    <input type="text" id="variety" placeholder="e.g. Lokwan, Basmati" class="w-full border-gray-300 rounded-lg shadow-sm focus:border-kisan-green focus:ring focus:ring-kisan-green focus:ring-opacity-50 h-12 border px-3">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Quantity Available</label>
+                                    <div class="relative">
+                                        <input type="number" id="quantity" placeholder="100" class="w-full border-gray-300 rounded-lg shadow-sm focus:border-kisan-green focus:ring focus:ring-kisan-green focus:ring-opacity-50 h-12 border px-3">
+                                        <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-gray-500">Quintal</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Expected Price (per Quintal)</label>
+                                    <div class="relative">
+                                        <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-gray-500">₹</div>
+                                        <input type="number" id="price" required placeholder="2000" class="w-full border-gray-300 rounded-lg shadow-sm focus:border-kisan-green focus:ring focus:ring-kisan-green focus:ring-opacity-50 h-12 border pl-8 pr-3">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Location</label>
+                                    <input type="text" id="location" required placeholder="Village, District" class="w-full border-gray-300 rounded-lg shadow-sm focus:border-kisan-green focus:ring focus:ring-kisan-green focus:ring-opacity-50 h-12 border px-3">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Farmer Name</label>
+                                <input type="text" id="farmerName" required placeholder="Your Full Name" class="w-full border-gray-300 rounded-lg shadow-sm focus:border-kisan-green focus:ring focus:ring-kisan-green focus:ring-opacity-50 h-12 border px-3">
+                            </div>
+
+                            <!-- Photo Upload Simulation -->
+                            <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:bg-gray-50 transition cursor-pointer">
+                                <i class="ph-duotone ph-image text-4xl text-gray-400 mb-2"></i>
+                                <p class="text-sm text-gray-500">Click to upload crop photos</p>
+                                <p class="text-xs text-gray-400 mt-1">(Optional for Hackathon Demo)</p>
+                            </div>
+
+                            <button type="submit" class="w-full bg-kisan-earth hover:bg-amber-700 text-white font-bold py-4 rounded-xl shadow-lg transition transform active:scale-95">
+                                Post Listing
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Logic to Handle Form Submission
+        function handleSellSubmit(e) {
+            e.preventDefault();
+            
+            // Gather Data
+            const name = document.getElementById('cropName').value;
+            const variety = document.getElementById('variety').value || "Standard";
+            const price = document.getElementById('price').value;
+            const farmer = document.getElementById('farmerName').value;
+            const location = document.getElementById('location').value;
+
+            // Create New Product Object
+            const newProduct = {
+                id: products.length + 1,
+                name: name,
+                variety: variety,
+                farmer: farmer,
+                location: location,
+                price: price,
+                unit: "Quintal",
+                // Generic image based on crop type logic could go here, using a placeholder for now
+                image: "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&q=80&w=800", 
+                type: "New Arrival",
+                verified: true // Auto-verify for demo
+            };
+
+            // Add to Array
+            products.unshift(newProduct);
+
+            // Show Alert & Redirect
+            alert("✅ Listing Created Successfully! Redirecting to Marketplace...");
+            renderView('market');
+        }
+
+        // Initialize Home View
+        renderView('home');
+
+    </script>
+</body>
+</html>

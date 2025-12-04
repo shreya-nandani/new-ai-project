@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UpajMarket | AI Bidding Platform for Indian Farmers</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #10B981; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #059669; }
+
+        /* Smooth Fade In Animation */
+        .fade-in { animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        /* AI Bird (Retained) */
+        @keyframes float { 0% { transform: translatey(0px); } 50% { transform: translatey(-15px); } 100% { transform: translatey(0px); } }
+        @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 0.9; } 50% { transform: scale(1.05); opacity: 1; } }
+        #ai-bird {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            animation: float 4s ease-in-out infinite, pulse 2s ease-in-out infinite;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        #ai-bird:hover { transform: scale(1.1); }
+    </style>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        kisan: {
+                            green: '#10B981', // Emerald 500
+                            dark: '#064E3B',  // Emerald 900
+                            earth: '#D97706', // Amber 600
+                            light: '#ECFDF5', // Emerald 50
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased">
+
+    <div class="bg-kisan-dark text-black text-xs py-2 overflow-hidden whitespace-nowrap relative">
+        <div class="inline-block animate-marquee px-4">
+            <span class="mx-4">🌾 Wheat (Punjab): ₹2,125/qt</span>
+            <span class="mx-4 text-kisan-green">▲</span>
+            <span class="mx-4">🧅 Onion (Nashik): ₹1,800/qt</span>
+            <span class="mx-4 text-red-400">▼</span>
+            <span class="mx-4">🍚 Basmati (Haryana): ₹4,500/qt</span>
+            <span class="mx-4 text-kisan-green">▲</span>
+            <span class="mx-4">🥔 Potato (UP): ₹900/qt</span>
+        </div>
+    </div>
+
+    <nav class="glass-nav sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center cursor-pointer" onclick="renderView('home')">
+                    <i class="ph-fill ph-plant text-3xl text-kisan-green mr-2"></i>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-900 tracking-tight">Upaj<span class="text-kisan-green">Market</span></h1>
+                        <p class="text-[10px] text-gray-500 uppercase tracking-widest">AI Bidding Platform</p>
+                    </div>
+                </div>
+
+                <div class="hidden md:flex space-x-8 items-center">
+                    <button onclick="renderView('home')" class="hover:text-kisan-green font-semibold transition">Home</button>
+                    <button onclick="renderView('market')" class="hover:text-kisan-green font-semibold transition">Marketplace</button>
+                    <button onclick="scrollToSection('how-it-works')" class="hover:text-kisan-green font-semibold transition">How It Works</button>
+                    
+                    <div class="relative group">
+                        <button class="flex items-center space-x-1 text-gray-600 hover:text-kisan-dark font-semibold">
+                            <i class="ph ph-translate"></i>
+                            <span>EN/HI/OD</span>
+                        </button>
+                        <div class="absolute right-0 mt-2 w-28 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 hidden group-hover:block transition">
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">English</a>
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">हिन्दी</a>
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">ଓଡ଼ିଆ</a>
+                        </div>
+                    </div>
+
+                    <button class="bg-kisan-earth hover:bg-amber-700 text-white px-5 py-2 rounded-full font-semibold transition shadow-lg shadow-amber-200">
+                        Login / Register
+                    </button>
+                </div>
+
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-kisan-green focus:outline-none">
+                        <i class="ph ph-list text-3xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+            <div class="px-4 pt-2 pb-4 space-y-1">
+                <button onclick="renderView('home')" class="block w-full text-left py-2 font-medium">Home</button>
+                <button onclick="renderView('market')" class="block w-full text-left py-2 font-medium">Marketplace</button>
+                <button onclick="scrollToSection('how-it-works')" class="block w-full text-left py-2 font-medium">How It Works</button>
+                <button class="block w-full text-left py-2 font-medium text-kisan-earth">Login / Register</button>
+            </div>
+        </div>
+    </nav>
+
+    <main id="app-content" class="min-h-screen">
+        </main>
+    
+    <div id="ai-bird" title="AI Assistant - How can I help you?">
+        <div class="bg-kisan-earth p-4 rounded-full shadow-2xl shadow-kisan-earth/50 border-4 border-white">
+            <i class="ph-fill ph-bird text-3xl text-white"></i>
+        </div>
+    </div>
+    <footer class="bg-gray-900 text-white pt-12 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center mb-4">
+                        <i class="ph-fill ph-plant text-2xl text-kisan-green mr-2"></i>
+                        <span class="text-xl font-bold">UpajMarket</span> </div>
+                    <p class="text-gray-400 text-sm leading-relaxed max-w-sm">
+                        Empowering Indian farmers by removing middlemen and leveraging AI for transparent, fair pricing. Built for a better tomorrow.
+                    </p>
+                </div>
+                <div>
+                    <h3 class="text-kisan-green font-semibold mb-4">Platform</h3>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white">About Us</a></li>
+                        <li><a href="#" class="hover:text-white">How Bidding Works</a></li>
+                        <li><a href="#" class="hover:text-white">Farmer Support</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-kisan-green font-semibold mb-4">Legal & Policy</h3>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white">Government MSP Info</a></li>
+                        <li><a href="#" class="hover:text-white">Terms & Conditions</a></li>
+                        <li><a href="#" class="hover:text-white">Privacy Policy</a></li>
+                        <li class="flex items-center"><i class="ph ph-map-pin mr-2"></i> New Delhi, India</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-sm text-gray-500">
+                &copy; 2025 UpajMarket India. Built for Farmers.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- State Management ---
+        let products = [
+            // Sample products retained
+            { id: 1, name: "Organic Basmati Rice", variety: "Pusa 1121", farmer: "R. Kumar", location: "Karnal, HR", price: 4500, unit: "Quintal", image: "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&q=80&w=800", type: "Grains", verified: true, ai_min: 4200, ai_max: 4650 },
+            { id: 2, name: "Fresh Red Onions", variety: "Nashik Red", farmer: "A. Patil", location: "Nashik, MH", price: 1800, unit: "Quintal", image: "https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?auto=format&fit=crop&q=80&w=800", type: "Vegetables", verified: true, ai_min: 1750, ai_max: 2000 },
+            { id: 3, name: "Alphonso Mangoes", variety: "Ratnagiri Hapus", farmer: "S. Chavan", location: "Ratnagiri, MH", price: 1200, unit: "Dozen", image: "https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&q=80&w=800", type: "Fruits", verified: false, ai_min: 1000, ai_max: 1350 },
+            { id: 4, name: "Yellow Split Lentils", variety: "Desi", farmer: "V. Singh", location: "Indore, MP", price: 9500, unit: "Quintal", image: "https://imgs.search.brave.com/2oAxGq6L147dQ0aQfYamS3EYiYK5KIaTSLBW1pxZtig/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly92aWxs/YWdlb3JnYW5pY2Eu/Y29tL2Nkbi9zaG9w/L2ZpbGVzLzI1LnBu/Zz92PTE2OTAzNDEx/NjEmd2lkdGg9MTQ0/NQ", type: "Pulses", verified: true, ai_min: 9200, ai_max: 9800 }
+        ];
+
+        // --- Utility Functions ---
+        const appContent = document.getElementById('app-content');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+
+        // Toggle Mobile Menu
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        function scrollToSection(id) {
+            mobileMenu.classList.add('hidden');
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Router Function - Only Home and Market are defined for now
+        function renderView(view) {
+            mobileMenu.classList.add('hidden'); // Close menu on navigate
+            window.scrollTo(0,0);
+
+            if (view === 'home') {
+                renderHome();
+            } else if (view === 'market') {
+                renderMarket();
+            } else if (view === 'sell') {
+                // A simplified action for "Sell as Farmer" button
+                alert("Redirecting to Farmer Registration/Login...");
+                renderHome(); // For demo, stay on home page
+            } else if (view === 'buy') {
+                // A simplified action for "Buy as Trader" button
+                alert("Redirecting to Buyer Registration/Login...");
+                renderMarket(); // For demo, go to marketplace
+            }
+        }
+        
+        // Function to handle price prediction (demo logic)
+        function getAiPriceRange() {
+            const crop = document.getElementById('aiCrop').value;
+            const location = document.getElementById('aiLocation').value;
+            const quantity = document.getElementById('aiQuantity').value;
+            const resultDiv = document.getElementById('aiResult');
+            
+            if (!crop || !location || !quantity) {
+                resultDiv.innerHTML = '<p class="text-sm text-red-500">Please fill out all fields.</p>';
+                return;
+            }
+            
+            // Simple deterministic AI prediction for demo
+            let basePrice = 2000;
+            let rangeMin = 1900;
+            let rangeMax = 2200;
+
+            if (crop.includes('Rice')) {
+                 basePrice = 4500;
+            } else if (crop.includes('Wheat')) {
+                 basePrice = 2200;
+            } else if (crop.includes('Onion')) {
+                 basePrice = 1800;
+            }
+            
+            rangeMin = Math.round((basePrice * 0.95) / 10) * 10;
+            rangeMax = Math.round((basePrice * 1.05) / 10) * 10;
+
+            resultDiv.innerHTML = `
+                <div class="bg-kisan-green/10 p-4 rounded-xl mt-4 border border-kisan-green/30 fade-in">
+                    <p class="font-bold text-lg text-kisan-dark flex items-center">
+                        <i class="ph-fill ph-robot text-2xl mr-2 text-kisan-green"></i> 
+                        AI Suggested Fair Price Range:
+                    </p>
+                    <p class="text-2xl font-extrabold text-kisan-green mt-2">
+                        ₹${rangeMin} - ₹${rangeMax} <span class="text-base font-normal text-gray-600">per Quintal</span>
+                    </p>
+                    <p class="text-sm text-gray-500 mt-1">
+                        Based on historical ${crop} data in ${location} and current Mandi trends.
+                    </p>
+                </div>
+            `;
+        }
+
+
+        // 1. HOME VIEW (Reworked to include all required sections)
+        function renderHome() {
+            appContent.innerHTML = `
+                <div class="relative bg-kisan-dark overflow-hidden">
+                    <div class="absolute inset-0">
+                        <img src="https://images.unsplash.com/photo-1625246333195-09d9b630dc0a?auto=format&fit=crop&q=80&w=1920" class="w-full h-full object-cover opacity-30" alt="Indian Farm">
+                    </div>
+                    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-32 flex flex-col items-center text-center fade-in">
+                        <span class="text-kisan-green font-bold tracking-wider uppercase text-sm bg-white/10 px-3 py-1 rounded-full backdrop-blur-sm border border-white/20 mb-6">Powered by AI & Trust</span>
+                        <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-6 leading-tight">
+                            Sell your crops directly.<br>
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-kisan-green to-emerald-300">Smart AI gets you the right price.</span>
+                        </h1>
+                        <p class="text-lg md:text-xl text-gray-200 mb-10 max-w-2xl">
+                            India's first AI-driven bidding platform connects farmers with traders, guaranteeing transparency and better returns.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+                            <button onclick="renderView('sell')" class="bg-kisan-green hover:bg-emerald-600 text-white px-8 py-4 rounded-xl font-bold text-lg shadow-lg hover:shadow-emerald-500/30 transition transform hover:-translate-y-1">
+                                <i class="ph-fill ph-tractor mr-2"></i> Sell as Farmer
+                            </button>
+                            <button onclick="renderView('buy')" class="bg-white hover:bg-gray-50 text-gray-900 px-8 py-4 rounded-xl font-bold text-lg shadow-lg transition transform hover:-translate-y-1 flex items-center justify-center">
+                                <i class="ph-bold ph-chart-bar mr-2 text-kisan-earth"></i> Buy as Trader
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <section class="py-16 bg-white border-b border-gray-100">
+                    <div class="max-w-4xl mx-auto px-4 text-center">
+                        <h2 class="text-3xl font-bold text-gray-900 mb-4 flex items-center justify-center">
+                            <i class="ph-fill ph-brain text-4xl text-blue-500 mr-3"></i> 
+                            Smart Crop Price Predictor
+                        </h2>
+                        <p class="text-gray-500 mb-8">
+                            Enter your crop details to see the real-time, AI-predicted price range before listing.
+                        </p>
+                        
+                        <div class="bg-gray-100 p-6 rounded-2xl shadow-lg border border-gray-200">
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                <select id="aiCrop" class="w-full border-gray-300 rounded-lg shadow-sm h-12 px-3">
+                                    <option value="" disabled selected>Select Crop</option>
+                                    <option>Wheat (Gehu)</option>
+                                    <option>Rice (Chawal)</option>
+                                    <option>Onion (Pyaz)</option>
+                                    <option>Potato (Aloo)</option>
+                                </select>
+                                <input type="text" id="aiLocation" placeholder="Location (e.g., Nashik, MH)" class="w-full border-gray-300 rounded-lg shadow-sm h-12 px-3">
+                                <input type="number" id="aiQuantity" placeholder="Quantity (Quintals)" class="w-full border-gray-300 rounded-lg shadow-sm h-12 px-3">
+                            </div>
+                            <button onclick="getAiPriceRange()" class="mt-6 w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl transition shadow-md">
+                                Get AI Price Range
+                            </button>
+                            <div id="aiResult" class="mt-4 text-left">
+                                </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="py-16 bg-kisan-light">
+                    <div class="max-w-7xl mx-auto px-4 text-center">
+                        <h2 class="text-3xl font-bold text-gray-900 mb-10">Browse by Category</h2>
+                        <div class="grid grid-cols-3 md:grid-cols-6 gap-6">
+                            ${renderCategoryButton('Fruits', 'apple', 'bg-red-100 text-red-600')}
+                            ${renderCategoryButton('Vegetables', 'carrot', 'bg-green-100 text-green-600')}
+                            ${renderCategoryButton('Grains', 'barbell', 'bg-yellow-100 text-yellow-600')}
+                            ${renderCategoryButton('Pulses', 'bean', 'bg-orange-100 text-orange-600')}
+                            ${renderCategoryButton('Spices', 'fire-spice', 'bg-purple-100 text-purple-600')}
+                            ${renderCategoryButton('Cash Crops', 'money', 'bg-blue-100 text-blue-600')}
+                        </div>
+                    </div>
+                </section>
+
+
+                <section class="py-20 bg-white">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <h2 class="text-3xl font-bold text-gray-900 mb-4">Latest Listings on UpajMarket</h2> <p class="text-gray-500 mb-10">A live snapshot of available crops and ongoing bids.</p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                            ${products.map(product => renderProductCard(product)).join('')}
+                        </div>
+                        
+                        <div class="text-center mt-12">
+                            <button onclick="renderView('market')" class="bg-gray-100 hover:bg-gray-200 text-gray-800 px-6 py-3 rounded-xl font-semibold transition flex items-center justify-center mx-auto">
+                                <i class="ph-bold ph-arrow-right-circle text-xl mr-2"></i> View Full Marketplace
+                            </button>
+                        </div>
+                    </div>
+                </section>
+                
+                <section class="py-20 bg-gray-50 border-t border-gray-100">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="text-center mb-16">
+                            <h2 class="text-3xl font-bold text-gray-900">Core Advantages of UpajMarket</h2> <p class="mt-4 text-gray-500">Technology-driven solutions for the Indian farmer.</p>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                            ${renderFeatureCard('AI Smart Price Suggestions', 'robot', 'text-blue-600', 'Bidders are guided by our real-time AI floor price, ensuring the farmer never sells below market value.')}
+                            ${renderFeatureCard('Government MSP Protection', 'shield-check', 'text-kisan-green', 'We integrate Mandi rates and Minimum Support Prices (MSP) to protect your investment and earnings.')}
+                            ${renderFeatureCard('Real-Time Bidding', 'chart-line-up', 'text-kisan-earth', 'Create a dynamic environment where multiple buyers bid competitively for your produce.')}
+                            ${renderFeatureCard('Secure Farmer-Buyer Deals', 'handshake', 'text-purple-600', 'Transparent KYC and digital escrow ensures secure payment and guaranteed delivery.')}
+                        </div>
+                    </div>
+                </section>
+
+                <section id="how-it-works" class="py-20 bg-white">
+                    <div class="max-w-5xl mx-auto px-4 text-center">
+                        <h2 class="text-3xl font-bold text-gray-900 mb-12">How UpajMarket Works in 3 Simple Steps</h2> <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                            <div class="text-center p-6 bg-kisan-light rounded-xl border border-emerald-100 shadow-md">
+                                <div class="w-12 h-12 mx-auto bg-kisan-green text-white rounded-full flex items-center justify-center text-xl font-extrabold mb-4">1</div>
+                                <h3 class="text-xl font-bold text-gray-900 mb-2">List Your Crop</h3>
+                                <p class="text-gray-600 text-sm">Farmer adds crop details (quantity, quality) and gets an AI price range suggestion.</p>
+                            </div>
+                            <div class="text-center p-6 bg-orange-50 rounded-xl border border-orange-100 shadow-md">
+                                <div class="w-12 h-12 mx-auto bg-kisan-earth text-white rounded-full flex items-center justify-center text-xl font-extrabold mb-4">2</div>
+                                <h3 class="text-xl font-bold text-gray-900 mb-2">Buyers Bid</h3>
+                                <p class="text-gray-600 text-sm">Verified traders and businesses place real-time bids, guided by the AI-set floor price.</p>
+                            </div>
+                            <div class="text-center p-6 bg-blue-50 rounded-xl border border-blue-100 shadow-md">
+                                <div class="w-12 h-12 mx-auto bg-blue-600 text-white rounded-full flex items-center justify-center text-xl font-extrabold mb-4">3</div>
+                                <h3 class="text-xl font-bold text-gray-900 mb-2">Accept & Sell Safely</h3>
+                                <p class="text-gray-600 text-sm">Farmer accepts the best offer, and the transaction is secured via our payment system.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <section class="py-16 bg-kisan-dark relative overflow-hidden">
+                   <div class="max-w-7xl mx-auto px-4 text-center relative z-10">
+                        <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">Ready to sell directly to the market?</h2>
+                        <button onclick="renderView('sell')" class="bg-kisan-green text-white px-10 py-3 rounded-full font-bold shadow-lg hover:bg-emerald-700 transition">Start Listing Today</button>
+                   </div>
+                   <i class="ph-fill ph-plant absolute -bottom-10 -left-10 text-9xl text-white opacity-10 rotate-45"></i>
+                   <i class="ph-fill ph-sun absolute top-0 right-0 text-9xl text-white opacity-10"></i>
+                </section>
+            `;
+        }
+
+        // Helper function for rendering a product card in the preview
+        function renderProductCard(product) {
+            return `
+                <div class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition duration-300 border border-gray-100 overflow-hidden group">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute top-3 left-3 bg-white/90 backdrop-blur px-2 py-1 rounded-md text-xs font-bold text-gray-700 shadow-sm">${product.type}</div>
+                        ${product.verified ? '<div class="absolute top-3 right-3 bg-kisan-green text-white p-1 rounded-full shadow-sm" title="Verified Farmer"><i class="ph-bold ph-check"></i></div>' : ''}
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-gray-900 truncate">${product.name}</h3>
+                        <p class="text-sm text-gray-500 mb-3">${product.variety}</p>
+                        
+                        <div class="bg-blue-100 text-blue-800 text-xs font-bold px-2.5 py-1 rounded-full inline-flex items-center mb-4">
+                            <i class="ph-fill ph-brain text-sm mr-1"></i> AI Range: ₹${product.ai_min} - ₹${product.ai_max}
+                        </div>
+                        
+                        <div class="flex items-center justify-between mt-2">
+                            <p class="text-kisan-dark font-bold text-xl">₹${product.price}<span class="text-sm font-normal text-gray-500">/${product.unit}</span></p>
+                        </div>
+                        
+                        <div class="flex items-center text-sm text-gray-600 mt-4 pt-4 border-t border-gray-100">
+                            <i class="ph-fill ph-map-pin mr-2 text-kisan-earth"></i>
+                            <span class="text-[11px] text-gray-500">${product.location} - ${product.farmer}</span>
+                        </div>
+
+                        <button class="w-full mt-4 bg-kisan-dark hover:bg-emerald-800 text-white py-2 rounded-lg font-medium transition">
+                            View Listing
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Helper function for rendering a feature card
+        function renderFeatureCard(title, icon, color, description) {
+            return `
+                <div class="p-6 rounded-2xl bg-white border border-gray-100 shadow-lg hover:shadow-xl transition duration-300">
+                    <div class="w-12 h-12 ${color}/10 rounded-full flex items-center justify-center mb-4 border ${color}/30">
+                        <i class="ph-fill ph-${icon} text-2xl ${color}"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">${title}</h3>
+                    <p class="text-gray-600 text-sm">${description}</p>
+                </div>
+            `;
+        }
+
+        // Helper function for rendering category buttons
+        function renderCategoryButton(name, icon, colors) {
+            return `
+                <button onclick="renderView('market')" class="flex flex-col items-center p-4 rounded-xl ${colors} hover:shadow-lg transition transform hover:-translate-y-1">
+                    <i class="ph-fill ph-${icon} text-3xl mb-2"></i>
+                    <span class="font-semibold text-sm">${name}</span>
+                </button>
+            `;
+        }
+
+
+        // 2. MARKET VIEW (Retained simple structure for now)
+        function renderMarket() {
+            // (The detailed market view logic is kept here but simplified for this hackathon focused response)
+            appContent.innerHTML = `
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 fade-in">
+                    <h2 class="text-4xl font-extrabold text-kisan-dark mb-4">The UpajMarket Marketplace</h2> <p class="text-xl text-gray-600 mb-10 border-b pb-6">All active crop listings ready for Bidding.</p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        ${products.map(product => renderProductCard(product)).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Initialize Home View
+        renderView('home');
+
+    </script>
+</body>
+</html>

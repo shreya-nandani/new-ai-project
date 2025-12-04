@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Dashboard | UpajMarket</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .fade-in { animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        kisan: {
+                            green: '#10B981', // Emerald 500
+                            dark: '#064E3B',  // Emerald 900
+                            earth: '#D97706', // Amber 600
+                            light: '#ECFDF5', // Emerald 50
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-100 text-gray-800 antialiased">
+
+    <nav class="glass-nav sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center cursor-pointer">
+                    <i class="ph-fill ph-plant text-3xl text-kisan-green mr-2"></i>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-900 tracking-tight">Upaj<span class="text-kisan-green">Market</span></h1>
+                        <p class="text-[10px] text-gray-500 uppercase tracking-widest">Farmer Dashboard</p>
+                    </div>
+                </div>
+
+                <div class="hidden md:flex space-x-8 items-center">
+                    <button class="flex items-center space-x-1 hover:text-kisan-green font-semibold transition">
+                        <i class="ph ph-bell text-xl"></i>
+                        <span class="text-red-500 font-bold">3</span>
+                    </button>
+                    <button class="flex items-center space-x-1 text-gray-600 hover:text-kisan-dark font-semibold">
+                        <i class="ph ph-user-circle text-xl"></i>
+                        <span>Rajesh Patil (Nashik)</span>
+                    </button>
+                    <button class="bg-gray-200 hover:bg-gray-300 text-gray-900 px-4 py-2 rounded-full font-semibold transition">
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 fade-in">
+        <h2 class="text-3xl font-extrabold text-kisan-dark mb-8">Welcome Back, Rajesh!</h2>
+        
+        <section class="mb-12">
+            <h3 class="text-xl font-bold text-gray-900 mb-4">⚡ Quick Actions</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                
+                <button class="bg-kisan-green text-white p-6 rounded-2xl shadow-lg hover:bg-emerald-600 transition transform hover:-translate-y-0.5 flex flex-col items-center text-center">
+                    <i class="ph-fill ph-plus-circle text-4xl mb-2"></i>
+                    <span class="font-bold text-lg">Create New Listing</span>
+                    <span class="text-sm opacity-90">Start selling in 5 minutes.</span>
+                </button>
+                
+                <button class="bg-blue-600 text-white p-6 rounded-2xl shadow-lg hover:bg-blue-700 transition transform hover:-translate-y-0.5 flex flex-col items-center text-center">
+                    <i class="ph-fill ph-chart-bar-horizontal text-4xl mb-2"></i>
+                    <span class="font-bold text-lg">Check AI Price Guide</span>
+                    <span class="text-sm opacity-90">Get instant market analysis.</span>
+                </button>
+                
+                <button class="bg-kisan-earth text-white p-6 rounded-2xl shadow-lg hover:bg-amber-700 transition transform hover:-translate-y-0.5 flex flex-col items-center text-center relative">
+                    <i class="ph-fill ph-currency-inr text-4xl mb-2"></i>
+                    <span class="font-bold text-lg">View Buyer Bids</span>
+                    <span class="absolute top-1 right-1 bg-red-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">New Bids!</span>
+                    <span class="text-sm opacity-90">Review all active offers.</span>
+                </button>
+                
+                <button class="bg-purple-600 text-white p-6 rounded-2xl shadow-lg hover:bg-purple-700 transition transform hover:-translate-y-0.5 flex flex-col items-center text-center">
+                    <i class="ph-fill ph-bell text-4xl mb-2"></i>
+                    <span class="font-bold text-lg">Notifications</span>
+                    <span class="text-sm opacity-90">3 unread alerts.</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="mb-12">
+            <h3 class="text-xl font-bold text-gray-900 mb-4">📊 Dashboard Summary</h3>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                
+                <div class="bg-white p-6 rounded-2xl shadow-md border-b-4 border-kisan-green flex flex-col justify-between">
+                    <p class="text-sm font-semibold text-gray-500 flex items-center"><i class="ph ph-list-numbers mr-2"></i> My Listings</p>
+                    <p class="text-4xl font-extrabold text-gray-900 mt-2">7</p>
+                    <p class="text-sm text-gray-600 mt-1">4 Active, 3 Completed</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-2xl shadow-md border-b-4 border-kisan-earth flex flex-col justify-between">
+                    <p class="text-sm font-semibold text-gray-500 flex items-center"><i class="ph ph-handshake mr-2"></i> Active Bids (Offers)</p>
+                    <p class="text-4xl font-extrabold text-kisan-earth mt-2">12</p>
+                    <p class="text-sm text-gray-600 mt-1">Across 4 different crops</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-2xl shadow-md border-b-4 border-blue-600 flex flex-col justify-between">
+                    <p class="text-sm font-semibold text-gray-500 flex items-center"><i class="ph ph-file-plus mr-2"></i> Listing Drafts</p>
+                    <p class="text-4xl font-extrabold text-blue-600 mt-2">1</p>
+                    <p class="text-sm text-gray-600 mt-1">Finish your pending Potato listing.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-md border-b-4 border-purple-600 flex flex-col justify-between">
+                    <p class="text-sm font-semibold text-gray-500 flex items-center"><i class="ph ph-wallet mr-2"></i> Total Earnings (YTD)</p>
+                    <p class="text-3xl font-extrabold text-purple-600 mt-2">₹1,50,000</p>
+                    <p class="text-sm text-gray-600 mt-1">2.5% above Mandi average!</p>
+                </div>
+
+            </div>
+        </section>
+        
+        <section>
+            <h3 class="text-xl font-bold text-gray-900 mb-4">My Active Listings</h3>
+            <div class="bg-white p-4 rounded-xl shadow-md overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Crop</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Quantity (Qt)</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">AI Range</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Highest Bid</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                            <th scope="col" class="relative px-6 py-3"><span class="sr-only">Actions</span></th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        <tr class="hover:bg-kisan-light/50">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Onion (Red)</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">250</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-blue-600 font-medium">₹1850 - ₹2000</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-kisan-earth font-bold">₹1980</td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">
+                                    Bidding Open
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                <button class="text-kisan-green hover:text-emerald-700">Manage</button>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-kisan-light/50">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Wheat (MP)</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">500</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-blue-600 font-medium">₹2200 - ₹2350</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-kisan-earth font-bold">₹2300</td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                                    Deal Closed
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                <button class="text-kisan-green hover:text-emerald-700">Invoice</button>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-kisan-light/50 opacity-60">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Potatoes (Chipsona)</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">100</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-blue-600 font-medium">₹900 - ₹1000</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-kisan-earth font-bold">N/A</td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">
+                                    Draft
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                <button class="text-blue-600 hover:text-blue-800">Complete</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-gray-200 mt-10 py-4">
+        <div class="max-w-7xl mx-auto px-4 text-center text-sm text-gray-500">
+            &copy; 2025 UpajMarket India. Empowering Farmers.
+        </div>
+    </footer>
+    
+</body>
+</html>
